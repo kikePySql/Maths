@@ -1,0 +1,45 @@
+/* Dibujos SVG de dibujos.js. Cada piel puede pisar estas variables. */
+:root{ --d-oro:var(--oro); --d-cian:var(--cian); --d-rosa:var(--rosa,#f29bb0); --d-verde:var(--verde); --d-lila:var(--violeta,var(--lila,#c3a6f0)); --d-tx:var(--tiza,var(--texto)); --d-tn:#8f98b8; --d-muro:#3d4672; --d-muro2:#525c8f; --d-madera:#9a7354; --d-hoja:#4f8f78; --d-agua:#2f5f96; --d-panel:var(--panel); }
+.dib{ display:block; width:100%; height:auto; margin:0 auto; font-family:Cambria,Georgia,serif; } .dib *{ vector-effect:none; }
+.f-no{ fill:none; } .f-velo{ fill:rgba(255,255,255,.06); }
+.f-oro,.t-oro{ fill:var(--d-oro); } .f-cian,.t-cian{ fill:var(--d-cian); } .f-rosa,.t-rosa{ fill:var(--d-rosa); } .f-verde,.t-verde{ fill:var(--d-verde); } .f-lila,.t-lila{ fill:var(--d-lila); } .f-tx,.t-tx{ fill:var(--d-tx); } .f-tn,.t-tn{ fill:var(--d-tn); }
+.f-voro,.f-vcian,.f-vrosa,.f-vverde,.f-vlila{ fill-opacity:.24; } .f-voro{ fill:var(--d-oro); } .f-vcian{ fill:var(--d-cian); } .f-vrosa{ fill:var(--d-rosa); } .f-vverde{ fill:var(--d-verde); } .f-vlila{ fill:var(--d-lila); }
+.f-vtx{ fill:var(--d-tx); fill-opacity:.1; } .f-vtn{ fill:var(--d-tn); fill-opacity:.16; }
+.f-muro{ fill:var(--d-muro); } .f-muro2{ fill:var(--d-muro2); } .f-madera{ fill:var(--d-madera); } .f-hoja{ fill:var(--d-hoja); } .f-agua{ fill:var(--d-agua); } .f-panel{ fill:var(--d-panel); }
+.s-oro{ stroke:var(--d-oro); } .s-cian{ stroke:var(--d-cian); } .s-rosa{ stroke:var(--d-rosa); } .s-verde{ stroke:var(--d-verde); } .s-lila{ stroke:var(--d-lila); } .s-tx{ stroke:var(--d-tx); } .s-tn{ stroke:var(--d-tn); } .s-muro{ stroke:var(--d-muro); }
+.tira{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:14px; margin:16px 0 22px; } .tira figure{ margin:0; text-align:center; } .tira:not(:has(> figure:nth-child(2):last-child)) .dib{ max-width:240px!important; } .tira figcaption{ font-size:14.5px; line-height:1.4; margin-top:6px; color:var(--suave); }
+.lam{ margin:16px 0 22px; padding:14px 12px; border-radius:14px; background:rgba(255,255,255,.035); } .lam figcaption{ text-align:center; font-size:15px; color:var(--suave); margin-top:8px; }
+.arena-jefe{ display:block; width:100%; height:auto; aspect-ratio:384/156; border-radius:14px; background:#160f20; } .cartel-jefe h2{ margin-top:16px; } .cartel-jefe .btn{ display:inline-flex; align-items:center; min-height:50px; padding:0 24px; margin-top:12px; font-size:18px; text-decoration:none; } .cartel-jefe canvas{ cursor:pointer; } .saludo b:first-child{ font-size:1.15em; } .resp-p .l:only-child,.resp-p .l:has(+ .pista){ display:none; } .pista summary{ cursor:pointer; color:var(--d-cian); font-size:.92em; padding:6px 0; }
+[data-p]{ opacity:0; transition:opacity .45s; } [data-p].ver{ opacity:1; }
+/* solución completa: un paso por renglón, con aire */
+.solu{ margin-top:18px; font-size:17px; line-height:1.6; font-weight:400; text-align:left; color:var(--texto); } .solu [data-p]{ opacity:1; } .solu h4{ margin:26px 0 10px; font-size:19px; color:var(--d-tx); } .solu p{ margin:0; max-width:62ch; }
+.solu-tu{ padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.05); border:1.5px solid var(--d-rosa); } .solu-tu.si{ border-color:var(--d-verde); } .solu small{ display:block; color:var(--suave); font-size:14px; } .solu-op{ font-size:19px; margin:2px 0 8px; color:var(--d-tx); font-weight:650; }
+.solu ol{ list-style:none; margin:0; padding:0; counter-reset:s; } .solu ol>li{ counter-increment:s; position:relative; padding:0 0 24px 50px; } .solu ol>li::before{ content:counter(s); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--d-oro); color:#1b1636; font-weight:800; font-size:16px; } .solu ol>li:not(:last-child)::after{ content:''; position:absolute; left:15px; top:38px; bottom:4px; width:2px; background:var(--borde2,var(--borde)); }
+.solu-f{ margin-top:10px; font-size:1.22em; overflow-x:auto; overflow-y:hidden; padding:2px 0; } .solu-f math[display=block]{ display:block math; width:max-content; margin:4px 0; } .solu-fin{ padding:14px 18px; border-radius:14px; background:var(--ok-bg,#1b3326); border:1.5px solid var(--d-verde); font-size:20px; font-weight:700; } .solu-otra{ padding:12px 0; border-top:1px solid var(--borde); } .solu-otra .solu-op{ font-size:17px; margin-bottom:4px; }
+@media (max-width:600px){ .solu ol>li{ padding-left:42px; } }
+/* Una fracción dentro del renglón sale muy pequeña: se agranda para poder leerla. */
+.hoja p math:has(mfrac), .hoja li math:has(mfrac), .hoja td math:has(mfrac), .op math:has(mfrac), .fo math:has(mfrac), .resp-p math:has(mfrac), .resp-enun math:has(mfrac), .enun math:has(mfrac), .enun-res math:has(mfrac), .solu-op math:has(mfrac), .res-final math:has(mfrac), .carta math:has(mfrac), .clasif math:has(mfrac), figcaption math:has(mfrac), .preg math:has(mfrac){ font-size:1.38em; vertical-align:-.12em; } .solu-f math:has(mfrac), .formula math:has(mfrac){ font-size:1.12em; vertical-align:baseline; }
+@media (max-width:600px){ .top{ flex-wrap:nowrap!important; } .top .marca{ flex:1 1 0; min-width:0; } .top .chips{ flex:none; width:auto!important; } }
+/* Lo común a todas las guías. Celular: cabecera corta, para que el tema empiece en la primera pantalla. */
+.volver-app{ display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--borde2); border-radius:99px; background:var(--panel); color:var(--texto); text-decoration:none; font-weight:700; white-space:nowrap; }
+.volver-app:focus-visible, .btn:focus-visible, .op:focus-visible{ outline:3px solid var(--oro); outline-offset:2px; }
+.top .marca small{ display:none; }
+@media (max-width:600px){
+  .top{ padding:8px 10px; gap:8px; }
+  .top .marca{ flex:1; font-size:17px; } .top .marca canvas{ display:none; }
+  .top .chips{ width:100%; gap:6px; flex-wrap:nowrap; }
+  .top .chips .chip:not(.prog):not(.son):not(.xp){ display:none; }
+  .top .chips .chip.xp{ display:block; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
+  .chip.prog{ font-size:13px; }
+  .cabeza .txt{ gap:14px; padding:16px; } .cabeza .num{ font-size:38px; min-width:0; flex:none; }
+  figure.anim .controles input[type=range]{ min-height:34px; }
+}
+.dos{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:600px){ .dos{ grid-template-columns:1fr; } }
+
+/* Computador: hoja más ancha para que el dibujo y su explicación quepan lado a lado; el texto corrido no pasa de una línea cómoda. */
+@media (min-width:1180px){ :root{ --ancho:1040px; } .hoja > p, .hoja > div > p, .hoja > ol, .hoja > div > ol{ max-width:820px; } .cabeza canvas{ height:170px; object-fit:cover; object-position:50% 75%; aspect-ratio:auto; } figure.anim .controles input[type=range]{ width:210px; } }
+.anim-lado b{ color:var(--cian); }
+
+
+/* el recuadro de las animaciones toma los colores de la piel */
+figure.anim .vivo{ background:var(--panel); border-color:var(--borde2,var(--borde)); } figure.anim .controles{ color:var(--texto); } figure.anim .controles label b{ color:var(--oro); } figure.anim .controles input[type=range]{ accent-color:var(--oro); }
